@@ -1,0 +1,104 @@
+# Re-runs edition 1 from a US network (GitHub-hosted runners), started by hand only.
+# Every job first checks its own vantage point and stops if it is not in the US.
+# Outputs are uploaded as artifacts; nothing is committed back.
+name: US re-run
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: us-rerun
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  named:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Vantage point
+        run: python study/vantage.py results/us/vantage-named.json
+      - name: Crawl named retailers (raw HTML)
+        run: python study/crawl.py --list data/us-retailers-curated.csv --out results/us/named.jsonl
+      - name: Render named retailers (headless Chrome)
+        run: python study/render.py results/us/named.jsonl results/us/named-rendered.jsonl
+      - name: Summarise named panel
+        run: python study/summarise.py results/us/named.jsonl --rendered results/us/named-rendered.jsonl --sites > results/us/named-summary.md
+      - name: Save named retailers' returns pages
+        run: |
+          for f in data/policy-pages.csv data/policy-pages-2.csv data/policy-pages-3.csv; do
+            python study/policies.py "$f" results/us/policies-named
+          done > results/us/named-policy-lines.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: named
+          path: results/us/
+          retention-days: 30
+
+  topsites-policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Vantage point
+        run: python study/vantage.py results/us/vantage-topsites-policy.json
+      - name: Save top-site shops' returns pages
+        run: python study/policy_discover.py data/topsites-window-shops.csv results/us/policies-topsites > results/us/topsites-policy-lines.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: topsites-policy
+          path: results/us/
+          retention-days: 30
+
+  crux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Vantage point
+        run: python study/vantage.py results/us/vantage-crux-${{ matrix.shard }}.json
+      - name: Take every fourth site
+        run: |
+          python - ${{ matrix.shard }} <<'EOF'
+          import sys
+          lines = open("data/crux-us-202610-top10k.csv").read().splitlines()
+          head, rows = lines[0], lines[1:]
+          n = int(sys.argv[1])
+          open("shard.csv", "w").write("\n".join([head] + rows[n::4]) + "\n")
+          print(len(rows[n::4]), "sites in shard", n)
+          EOF
+      - name: Crawl top US sites (raw HTML)
+        run: python study/crawl.py --list shard.csv --out results/us/crux-${{ matrix.shard }}.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crux-${{ matrix.shard }}
+          path: results/us/
+          retention-days: 30
