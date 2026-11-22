@@ -1,0 +1,30 @@
+# Records every return policy object, including seasonal overrides, on a short list of pages, from a US network.
+name: US seasonal check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  seasonal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Vantage point
+        run: python study/vantage.py results/us/vantage-seasonal.json
+      - name: Check return policy markup
+        run: python study/seasonal_check.py data/seasonal-check-urls.txt results/us/seasonal-check.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seasonal-check
+          path: results/us/
+          retention-days: 30
