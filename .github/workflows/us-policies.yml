@@ -25,6 +25,8 @@ jobs:
           for f in data/policy-pages.csv data/policy-pages-2.csv data/policy-pages-3.csv; do
             python study/policies.py "$f" results/us/policies-named
           done > results/us/named-policy-lines.txt
+      - name: Find returns pages for named retailers first measured from the US
+        run: python study/policy_discover.py data/named-us-window-shops.csv results/us/policies-named-us > results/us/named-us-policy-lines.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
