@@ -283,8 +283,12 @@ def resolve(v, by_id: dict) -> list[dict]:
 
 def return_policy_detail(policies: list[dict]) -> dict:
     """Is the return window machine-usable? Google requires a category, and days for a finite window."""
-    d = {"present": bool(policies), "category": None, "days": None, "usable_window": False, "country": False, "fees": False}
+    d = {"present": bool(policies), "category": None, "days": None, "usable_window": False, "country": False, "fees": False,
+         "seasonal": []}
     for p in policies:
+        for o in as_list(prop(p, "returnPolicySeasonalOverride")):
+            if isinstance(o, dict):
+                d["seasonal"].append({k: str(as_list(prop(o, k))[0]) for k in ("startDate", "endDate", "merchantReturnDays", "returnPolicyCategory") if nonempty(prop(o, k))})
         cat = prop(p, "returnPolicyCategory")
         cat = SCHEMA.sub("", str(as_list(cat)[0])) if nonempty(cat) else None
         if isinstance(cat, str) and "/" in cat:

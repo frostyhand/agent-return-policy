@@ -1,0 +1,32 @@
+# Re-crawls a short list of sites from a US network (raw HTML and rendered), started by hand only.
+name: US recrawl
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  recrawl:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Vantage point
+        run: python study/vantage.py results/us/vantage-recrawl.json
+      - name: Crawl (raw HTML)
+        run: python study/crawl.py --list data/seasonal-recrawl.csv --out results/us/recrawl.jsonl
+      - name: Render (headless Chrome)
+        run: python study/render.py results/us/recrawl.jsonl results/us/recrawl-rendered.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recrawl
+          path: results/us/
+          retention-days: 30
