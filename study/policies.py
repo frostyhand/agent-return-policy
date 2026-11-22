@@ -14,6 +14,7 @@ KEY = re.compile(r"holiday|extended|january|jan\.|december|dec\.|gift|\b\d{1,3}[
 
 async def main():
     src, outdir = sys.argv[1], Path(sys.argv[2])
+    outdir.mkdir(parents=True, exist_ok=True)
     rows = list(csv.DictReader(open(src)))
     robots = {}
     async with httpx.AsyncClient(follow_redirects=True, timeout=15, headers={"user-agent": UA}) as c:
