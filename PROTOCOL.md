@@ -48,5 +48,5 @@ One request at a time per site, at least 0.6 seconds apart. 12 second timeout, 3
 * A bot wall in front of an honestly labelled crawler hides many large retailers. They are reported as not measured, not guessed.
 * Merchants can give Google return and shipping policies through Merchant Center instead of page markup. That data is not public, so this study measures only what any agent can read on the page.
 * Five pages per site is a sample. A site counts as publishing a fact if any sampled page has it, which favours the site.
-* **Vantage point.** Shops can vary pages by visitor location. Edition 1 (22 November 2026) ran from a network in Poland; published figures must come from a run on a US network.
+* **Vantage point.** Shops can vary pages by visitor location. Edition 1 (22 November 2026) first ran from a network in Poland, then in full from GitHub-hosted US runners (`.github/workflows/us-rerun.yml`, `us-policies.yml`). Each US job records its location (`study/vantage.py`) and stops if it is not in the US. Published figures come from the US run. US runners are cloud servers, which some shops treat differently from home connections.
 * Headless Chrome is sometimes served a different page from a person's browser. Named findings about a single retailer are checked by hand in a normal browser before they are published.
