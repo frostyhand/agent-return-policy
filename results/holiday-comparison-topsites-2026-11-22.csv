@@ -1,0 +1,48 @@
+shop,markup_window_days,own_page_standard,own_page_holiday_2026,code
+kendrascott.com,30,not captured,bought 11/1/26 to 1/1/27: returnable until 1/31/27,holiday_extension_missing_from_markup
+swimoutlet.com,30,not captured,"ordered Oct 16, 2026 to Jan 1, 2027: return by Jan 31, 2027",holiday_extension_missing_from_markup
+uniformadvantage.com,45,45 days,holiday prints: 14 days only (shorter),holiday_items_shorter_than_markup
+baublebar.com,30,30 days,"page still shows the 2025 holiday window only (Nov 1 to Dec 16, 2025: until Jan 15, 2026)",matches_standard_page_holiday_out_of_date
+extremerestraints.com,30,15 days (30 days for defects),none,markup_longer_than_page
+wayofwade.com,60,60 days (/pages/refund-policy); 30 days (/policies/refund-policy); same from Poland and the US,none,own_pages_disagree
+bostonproper.com,60,30 days,none,markup_longer_than_page
+rugs.com,30,30,none,matches
+1aauto.com,60,60,none,matches
+ashleystewart.com,30,30,none,matches
+bostonscally.com,30,30,none,matches
+dooney.com,30,30,none,matches
+flooranddecor.com,90,90,none,matches
+gld.com,14,14,none,matches
+jiffy.com,100,100,none,matches
+kuiu.com,30,30,none,matches
+zennioptical.com,30,30 (store credit); 14 (refund),none,matches
+a-premium.com,90,90,none,matches
+123stitch.com,30,30,none,matches
+lancasterarchery.com,60,60,none,matches
+littlesleepies.com,30,30,none,matches
+nhsskatedirect.com,60,60,none,matches
+shapermint.com,60,60,none,matches
+snagtights.us,90,90,none,matches
+tableclothsfactory.com,60,60 (refund); 180 (credit),none,matches
+wethepeopleholsters.com,60,60 (holsters); 30 (other),none,matches
+abt.com,30,30,none,matches
+47brand.com,60,60,none,matches
+aventon.com,14,14,none,matches
+callie.com,99,99,none,matches
+dickies.com,30,30,none,matches
+glamnetic.com,14,14,none,matches
+gruntstyle.com,60,60,none,matches
+ilovedooney.com,30,30,none,matches
+johnstonmurphy.com,90,90 (365 for members),none,matches
+jackery.com,30,30,none,matches
+jonesroadbeauty.com,30,30,none,matches
+lenox.com,120,120,none,matches
+mccormick.com,30,30,none,matches
+modlily.com,30,30,none,matches
+ryzesuperfoods.com,30,30,none,matches
+shopwss.com,30,30,none,matches
+sideshow.com,30,30,none,matches
+thorne.com,60,60,none,matches
+rockstaroriginal.com,30,30,none,matches
+aloyoga.com,30,30 days from purchase,"bought Nov 8 to Dec 10, 2026: refund through Jan 10, 2027 (US page; Poland was served the pl-pl page)",holiday_extension_missing_from_markup
+colehaan.com,30,30 days from order date,"ordered Nov 21 to Dec 16, 2026: return started by Jan 15, 2027 (US page; Poland was sent to colehaan.eu)",holiday_extension_missing_from_markup

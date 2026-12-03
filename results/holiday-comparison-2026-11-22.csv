@@ -1,0 +1,16 @@
+retailer,markup_window_days,markup_where,own_page_standard,own_page_holiday,holiday_in_markup,verdict,policy_url
+apple.com,14,product offers,14 days from receipt,"received Nov 6 to Dec 25, 2026: returnable through Jan 8, 2027",no,markup shows standard window; holiday window missing,https://www.apple.com/shop/help/returns_refund
+skechers.com,45,product offers,45 days from shipment (guest); 90 days (Skechers Plus),"holiday returns through Jan 31, 2027",no,markup shows standard window; holiday window missing,https://customercare.skechers.com/HelpCenter/s/article/What-is-your-return-policy
+ross-simons.com,30,product offers,30 days from receipt,"bought Oct 16 to Dec 25, 2026: returnable through Jan 31, 2027",no,markup shows standard window; holiday window missing,https://www.ross-simons.com/pages/returns-exchanges
+gamestop.com,7 or 15,product offers,15 days new unopened; 7 days pre-owned and PCs,"bought Nov 15 to Dec 24, 2026: returnable through Jan 9, 2027 (or the standard period if later)",no,markup shows standard window; holiday window missing (recoded 22 Nov after the US re-run; first coded as matching in error),https://www.gamestop.com/fullreturnpolicy
+kay.com,30,product offers,30 days from shipment,"bought Oct 20 to Dec 24, 2026: returnable through Jan 24, 2027",no,markup shows standard window; holiday window missing (recoded 22 Nov after the US re-run; first coded as matching in error),https://www.kay.com/return-and-exchange-modal
+zales.com,30,product offers,30 days from shipment,none stated,n/a,matches,https://www.zales.com/return-and-exchange-modal
+petsmart.com,60,product offers,60 days from purchase,none stated,n/a,matches,https://www.petsmart.com/help/returns-and-refunds-H0008a.html
+ashleyfurniture.com,30,product offers,30 days from delivery (standard shipping items),none stated,n/a,matches,https://www.ashleyfurniture.com/returns
+stanley1913.com,30,product offers,30 days from purchase,none stated,n/a,matches,https://www.stanley1913.com/policies/refund-policy
+brooklinen.com,365,product offers (after JavaScript),365 days,none stated,n/a,matches,https://www.brooklinen.com/pages/returns
+quince.com,365,product offers,365 days from delivery (most items),none stated,n/a,matches,https://www.quince.com/shipping-returns
+awaytravel.com,100,organization (home page),100 days,none stated,n/a,matches,https://www.awaytravel.com/pages/returns-exchanges
+underarmour.com,60,product offers,60 days from purchase,bought Nov 1 to Dec 31: 90 days instead of 60 (page names no year),"yes: returnPolicySeasonalOverride 2026-11-01 to 2026-12-31, 90 days",matches: markup carries the holiday window,https://help.underarmour.com/s/article/Under-Armour-Return-Policy
+hannaandersson.com,60,product offers,not read,not read,unknown,not compared (no returns page found; first measured in the US re-run),
+wayfair.com,30,product offers,not read,not read,unknown,not compared (help center could not be read),

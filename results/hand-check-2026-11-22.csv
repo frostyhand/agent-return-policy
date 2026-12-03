@@ -1,0 +1,11 @@
+shop,returns_page_by_hand,product_markup_by_hand,markup_seen,notes
+apple.com,yes,yes,"14 days, applicableCountry US (US store product page)",crawl had only sampled UAE store pages; US page confirms 14
+ross-simons.com,yes,yes,"30 days, US","banner reads 'extended holiday returns from 10/15/26 - 1/31/26' (a typo on the shop's page); policy text gives Jan 31, 2027"
+skechers.com,yes,yes,"45 days, US",holiday date sits under Guest Orders with the 45 day window
+gamestop.com,yes,yes,"15 days (new item) and 7 days (pre-owned), US",
+kay.com,yes,yes,"30 days, US",holiday line is a heading in the policy section
+kendrascott.com,yes,yes,30 days (no country),"Jan 31, 2027 applies to returns at a store; the page allows mail returns of online orders but gives no date for them, and states no standard window"
+swimoutlet.com,yes,yes,"30 days, US, plus a second 'not permitted' policy on the same product",
+underarmour.com,yes,no (Poland is served no Product markup),"60 days plus seasonal override 90 days for 2026-11-01 to 2026-12-31 (US runner check, results/us-2026-11-22/seasonal-run)","policy: 60 days, extended to 90 for purchases Nov 1 to Dec 31; markup matches, so not an omission"
+colehaan.com,no (redirects to colehaan.eu from Poland),no,30 days in the US crawl,evidence is the US runner's saved copy only
+aloyoga.com,no (redirects to pl-pl from Poland),no,30 days in the US crawl,evidence is the US runner's saved copy only
